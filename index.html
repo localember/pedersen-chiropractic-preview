@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pedersen Chiropractic Center | Gonstead Chiropractor in Pantego, TX</title>
   <meta name="description" content="41 years of Gonstead Chiropractic care in Pantego, TX. Led by Dr. Joseph Ruane, D.C. and founder Dr. Jeffrey Pedersen, D.C. Call (817) 277-1111 or request an appointment.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
 {
@@ -141,7 +141,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="topbar">
+  <div class="topbar topbar--hours">
     <div class="container topbar-inner">
       <div class="topbar-items">
         <span>2920 W Park Row Dr Ste 100, Pantego, TX 76013</span>
@@ -667,7 +667,9 @@
           <h3>Request an Appointment</h3>
           <p class="appt-routing-note">Appointment requests route directly to <strong>appointment@pedchiro.net</strong> for our Pantego front desk team.</p>
 
-          <form id="appointment-form" action="mailto:appointment@pedchiro.net" method="post" enctype="text/plain">
+          <!-- Preview form: not wired. At go-live, connect to the live lead webhook routing to appointment@pedchiro.net. -->
+          <form id="appointment-form" action="#" method="post">
+            <input class="form-honeypot" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-grid">
               <div class="form-field">
                 <label for="first-name">First Name *</label>
@@ -704,7 +706,7 @@
               </div>
             </div>
             <div class="form-status" id="form-status" role="status" aria-live="polite">
-              Thank you. Your appointment request is prepared for appointment@pedchiro.net. For immediate scheduling, call (817) 277-1111.
+              Preview only: this form is not connected yet. To request an appointment, please call (817) 277-1111.
             </div>
           </form>
         </div>
@@ -747,7 +749,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Pedersen Chiropractic Center. All Rights Reserved.</span>
-        <span class="concept-credit">Concept by Local Ember</span>
+        <span class="concept-credit">Grow Gonstead</span>
       </div>
     </div>
   </footer>
@@ -771,6 +773,10 @@
     if (form && statusBox) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
+        const trap = form.querySelector('[name="company_website"]');
+        if (trap && trap.value) {
+          return;
+        }
         statusBox.classList.add("is-visible");
       });
     }
